@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Trace Factory - Relatório Gerencial</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+<div class="navbar">
+    <h1>TRACE FACTORY</h1>
+
+    <div class="menu">
+        <a href="/dashboard">Dashboard</a>
+        <a href="/estoque">Estoque</a>
+        <a href="/movimentacoes">Movimentações</a>
+        <a href="/relatorios">Relatórios</a>
+        <a href="/usuarios">Operadores</a>
+        <a href="/picktolight">Pick-to-Light</a>
+        <a href="/monitoramento">Monitoramento</a>
+    </div>
+</div>
+
+<div class="main">
+
+    <div class="relatorio-documento">
+
+        <div class="relatorio-cabecalho">
+            <h1>TRACE FACTORY</h1>
+            <h2>Relatório Gerencial do Almoxarifado Inteligente</h2>
+            <p>Sistema de rastreabilidade, controle de estoque e apoio operacional</p>
+        </div>
+
+        <div class="relatorio-info">
+            <p><strong>Tipo:</strong> Relatório Operacional</p>
+            <p><strong>Responsável:</strong> Sistema Trace Factory</p>
+            <p><strong>Status:</strong> Emitido automaticamente</p>
+        </div>
+
+        <hr>
+
+        <section>
+            <h2>1. Resumo Executivo</h2>
+
+            <table>
+                <tr>
+                    <th>Indicador</th>
+                    <th>Quantidade</th>
+                </tr>
+
+                <tr>
+                    <td>Total de itens cadastrados</td>
+                    <td>{{ itens|length }}</td>
+                </tr>
+
+                <tr>
+                    <td>Total de usuários cadastrados</td>
+                    <td>{{ usuarios|length }}</td>
+                </tr>
+
+                <tr>
+                    <td>Total de movimentações registradas</td>
+                    <td>{{ movimentacoes|length }}</td>
+                </tr>
+
+                <tr>
+                    <td>Itens abaixo do estoque mínimo</td>
+                    <td>{{ itens_criticos|length }}</td>
+                </tr>
+
+                <tr>
+                    <td>Divergências detectadas</td>
+                    <td>{{ divergencias|length }}</td>
+                </tr>
+            </table>
+        </section>
+
+        <section>
+            <h2>2. Itens com Necessidade de Reposição</h2>
+
+            <table>
+                <tr>
+                    <th>Item</th>
+                    <th>Estoque Atual</th>
+                    <th>Estoque Mínimo</th>
+                    <th>Localização</th>
+                </tr>
+
+                {% for item in itens_criticos %}
+                <tr>
+                    <td>{{ item.nome }}</td>
+                    <td>{{ item.estoque_atual }}</td>
+                    <td>{{ item.estoque_minimo }}</td>
+                    <td>{{ item.localizacao }}</td>
+                </tr>
+                {% endfor %}
+            </table>
+
+            {% if itens_criticos|length == 0 %}
+            <p class="relatorio-observacao">
+                Não há itens abaixo do estoque mínimo no momento.
+            </p>
+            {% endif %}
+        </section>
+
+        <section>
+            <h2>3. Controle de Divergências</h2>
+
+            <table>
+                <tr>
+                    <th>Usuário</th>
+                    <th>Item</th>
+                    <th>Quantidade Esperada</th>
+                    <th>Quantidade Retirada</th>
+                    <th>Diferença</th>
+                    <th>Data</th>
+                </tr>
+
+                {% for div in divergencias %}
+                <tr>
+                    <td>{{ div.nome_usuario }}</td>
+                    <td>{{ div.nome_item }}</td>
+                    <td>{{ div.quantidade_esperada }}</td>
+                    <td>{{ div.quantidade_retirada }}</td>
+                    <td>{{ div.diferenca }}</td>
+                    <td>{{ div.data_hora }}</td>
+                </tr>
+                {% endfor %}
+            </table>
+
+            {% if divergencias|length == 0 %}
+            <p class="relatorio-observacao">
+                Nenhuma divergência foi detectada até o momento.
+            </p>
+            {% endif %}
+        </section>
+
+        <section>
+            <h2>4. Observações Automáticas</h2>
+
+            {% if itens_criticos|length == 0 and divergencias|length == 0 %}
+                <p>O sistema não identificou situações críticas no momento.</p>
+            {% endif %}
+
+            {% if itens_criticos|length > 0 %}
+                <p>Existem itens abaixo do estoque mínimo, sendo necessária análise para reposição.</p>
+            {% endif %}
+
+            {% if divergencias|length > 0 %}
+                <p>Foram identificadas divergências entre quantidade esperada e quantidade retirada.</p>
+            {% endif %}
+        </section>
+
+        <div class="relatorio-rodape">
+            <p>Relatório gerado pelo sistema Trace Factory.</p>
+            <p>Uso interno para controle, rastreabilidade e apoio à tomada de decisão.</p>
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>

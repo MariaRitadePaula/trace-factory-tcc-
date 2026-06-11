@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Monitoramento - Trace Factory</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+<div class="navbar">
+
+    <h1>TRACE FACTORY</h1>
+
+    <div class="menu">
+        <a href="/dashboard">Dashboard</a>
+        <a href="/estoque">Estoque</a>
+        <a href="/movimentacoes">Movimentações</a>
+        <a href="/relatorios">Relatórios</a>
+        <a href="/usuarios">Operadores</a>
+        <a href="/picktolight">Pick-to-Light</a>
+        <a href="/monitoramento">Monitoramento</a>
+    </div>
+
+</div>
+
+<div class="main">
+
+    <div class="topo">
+
+        <div>
+            <h1>Monitoramento em Tempo Real</h1>
+            <p>Leituras da célula de carga</p>
+        </div>
+
+    </div>
+
+    {% if leituras|length > 0 %}
+
+    <div class="cards">
+
+        <div class="card">
+            <h3>Peso Inicial</h3>
+            <p>{{ leituras[0].peso_inicial }}</p>
+        </div>
+
+        <div class="card">
+            <h3>Peso Atual</h3>
+            <p>{{ leituras[0].peso_atual }}</p>
+        </div>
+
+        <div class="card">
+            <h3>Diferença</h3>
+            <p>{{ leituras[0].diferenca }}</p>
+        </div>
+
+    </div>
+
+    {% endif %}
+
+    <div class="formulario">
+
+        <h2>Histórico de Leituras</h2>
+
+       <table>
+
+    <tr>
+        <th>ID</th>
+        <th>Item</th>
+        <th>Peso Inicial</th>
+        <th>Peso Atual</th>
+        <th>Diferença</th>
+        <th>Data</th>
+    </tr>
+
+    {% for leitura in leituras %}
+
+    <tr>
+        <td>{{ leitura.id_leitura }}</td>
+        <td>{{ leitura.nome_item }}</td>
+        <td>{{ leitura.peso_inicial }}</td>
+        <td>{{ leitura.peso_atual }}</td>
+        <td>{{ leitura.diferenca }}</td>
+        <td>{{ leitura.data_hora }}</td>
+    </tr>
+
+    {% endfor %}
+
+</table>
+            {% endfor %}
+
+        </table>
+
+    </div>
+
+</div>
+
+</body>
+</html>

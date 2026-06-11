@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Trace Factory - Dashboard</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</head>
+
+<body>
+
+<div class="navbar">
+
+    <h1>TRACE FACTORY</h1>
+
+    <div class="menu">
+        <a href="/dashboard">Dashboard</a>
+        <a href="/estoque">Estoque</a>
+        <a href="/movimentacoes">Movimentações</a>
+        <a href="/relatorios">Relatórios</a>
+        <a href="/usuarios">Operadores</a>
+        <a href="/picktolight">Pick-to-Light</a>
+        <a href="/monitoramento">Monitoramento</a>
+    </div>
+
+</div>
+
+<div class="main">
+
+    <div class="topo">
+        <div>
+            <h1>Trace Factory</h1>
+            <p>Painel inteligente de rastreabilidade industrial</p>
+        </div>
+
+        <button onclick="window.location.href='/'">Sair</button>
+    </div>
+
+    <div class="formulario">
+        <h2>Visão Operacional</h2>
+
+        <div class="cards">
+            <div class="card">
+                <h3>Materiais Monitorados</h3>
+                <p>{{ itens|length }}</p>
+            </div>
+
+            <div class="card">
+                <h3>Operadores</h3>
+                <p>{{ usuarios|length }}</p>
+            </div>
+
+            <div class="card">
+                <h3>Fluxos Registrados</h3>
+                <p>{{ movimentacoes|length }}</p>
+            </div>
+
+            <div class="card">
+                <h3>Alertas Ativos</h3>
+                <p>{{ itens_criticos|length }}</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="cards">
+
+        <div class="formulario">
+            <h2>Monitoramento Técnico</h2>
+
+            <p>ESP32: aguardando comunicação</p>
+            <p>Célula de carga: aguardando leitura</p>
+            <p>Pick-to-Light: posições cadastradas</p>
+            <p>Banco de dados: conectado</p>
+        </div>
+
+        <div class="formulario">
+            <h2>Alertas Inteligentes</h2>
+
+            {% if itens_criticos|length > 0 %}
+                {% for item in itens_criticos %}
+                    <p>{{ item.nome }} abaixo do mínimo — posição {{ item.localizacao }}</p>
+                {% endfor %}
+            {% else %}
+                <p>Nenhum alerta crítico no momento.</p>
+            {% endif %}
+        </div>
+
+    </div>
+
+    <div class="formulario">
+        <h2>Novo Material</h2>
+
+        <form action="/cadastrar" method="POST">
+
+            <input type="text" name="nome" placeholder="Nome do material" required>
+
+            <input type="text" name="categoria" placeholder="Categoria" required>
+
+            <input type="number" step="0.01" name="peso_unitario" placeholder="Peso unitário em gramas" required>
+
+            <input type="number" step="0.01" name="peso_atual" placeholder="Peso atual total em gramas" required>
+
+            <input type="number" name="estoque_minimo" placeholder="Estoque mínimo" required>
+
+            <input type="text" name="localizacao" placeholder="Posição Pick-to-Light. Ex: A1, B2" required>
+
+            <button type="submit">Registrar Material</button>
+
+        </form>
+    </div>
+
+    <div class="formulario">
+        <h2>Materiais Recentes</h2>
+
+        <table>
+            <tr>
+                <th>ID</th>
+                <th>Material</th>
+                <th>Categoria</th>
+                <th>Estoque</th>
+                <th>Mínimo</th>
+                <th>Posição</th>
+            </tr>
+
+            {% for item in itens %}
+
+            <tr>
+                <td>{{ item.id_item }}</td>
+                <td>{{ item.nome }}</td>
+                <td>{{ item.categoria }}</td>
+                <td>{{ item.estoque_atual }}</td>
+                <td>{{ item.estoque_minimo }}</td>
+                <td>{{ item.localizacao }}</td>
+            </tr>
+
+            {% endfor %}
+        </table>
+    </div>
+
+</div>
+
+</body>
+</html>

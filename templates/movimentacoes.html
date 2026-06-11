@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Movimentações - TSEA</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+<div class="navbar">
+    <h1>TRACE FACTORY</h1>
+
+    <div class="menu">
+        <a href="/dashboard">Dashboard</a>
+        <a href="/estoque">Estoque</a>
+        <a href="/movimentacoes">Movimentações</a>
+        <a href="/relatorios">Relatórios</a>
+        <a href="/usuarios">Operadores</a>
+        <a href="/picktolight">Pick-to-Light</a>
+        <a href="/monitoramento">Monitoramento</a>
+    </div>
+</div>
+
+<div class="main">
+
+    <div class="topo">
+        <div>
+            <h1>Movimentações</h1>
+            <p>Controle de entradas, saídas e localização dos itens</p>
+        </div>
+    </div>
+
+    <div class="formulario">
+
+        <h2>Nova Movimentação</h2>
+
+        <form action="/registrar_movimentacao" method="POST">
+
+            <select name="id_usuario" required>
+                <option value="">Selecione o usuário</option>
+
+                {% for usuario in usuarios %}
+                <option value="{{ usuario.id_usuario }}">
+                    {{ usuario.nome }}
+                </option>
+                {% endfor %}
+            </select>
+
+            <select name="id_item" required>
+                <option value="">Selecione o item</option>
+
+                {% for item in itens %}
+                <option value="{{ item.id_item }}">
+                    {{ item.nome }} - Localização: {{ item.localizacao }}
+                </option>
+                {% endfor %}
+            </select>
+
+            <select name="tipo_movimentacao" required>
+                <option value="">Selecione a operação</option>
+                <option value="entrada">Entrada</option>
+                <option value="saida">Saída</option>
+            </select>
+
+            <input type="number" name="quantidade" placeholder="Quantidade" required>
+
+            <input type="text" name="finalidade" placeholder="Finalidade">
+
+            <button type="submit">Registrar Movimentação</button>
+
+        </form>
+
+    </div>
+
+    <div class="formulario">
+
+        <h2>Histórico de Movimentações</h2>
+
+        <table>
+            <tr>
+                <th>ID</th>
+                <th>Usuário</th>
+                <th>Item</th>
+                <th>Localização</th>
+                <th>Tipo</th>
+                <th>Quantidade</th>
+                <th>Finalidade</th>
+                <th>Data</th>
+            </tr>
+
+            {% for mov in movimentacoes %}
+
+            <tr>
+                <td>{{ mov.id_movimentacao }}</td>
+                <td>{{ mov.nome_usuario }}</td>
+                <td>{{ mov.nome_item }}</td>
+                <td>{{ mov.localizacao }}</td>
+                <td>{{ mov.tipo_movimentacao }}</td>
+                <td>{{ mov.quantidade }}</td>
+                <td>{{ mov.finalidade }}</td>
+                <td>{{ mov.data_hora }}</td>
+            </tr>
+
+            {% endfor %}
+        </table>
+
+        {% if movimentacoes|length == 0 %}
+        <p style="margin-top:15px;">
+            Nenhuma movimentação registrada.
+        </p>
+        {% endif %}
+
+    </div>
+
+</div>
+
+</body>
+</html>

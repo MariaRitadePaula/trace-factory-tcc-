@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Estoque - TSEA</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+<div class="navbar">
+    <h1>TRACE FACTORY</h1>
+
+    <div class="menu">
+        <a href="/dashboard">Dashboard</a>
+        <a href="/estoque">Estoque</a>
+        <a href="/movimentacoes">Movimentações</a>
+        <a href="/relatorios">Relatórios</a>
+        <a href="/usuarios">Operadores</a>
+        <a href="/picktolight">Pick-to-Light</a>
+        <a href="/monitoramento">Monitoramento</a>
+    </div>
+</div>
+
+<div class="main">
+
+    <div class="topo">
+
+        <div>
+            <h1>Estoque</h1>
+            <p>Controle e Consulta de Materiais</p>
+        </div>
+
+    </div>
+
+    <div class="cards">
+
+        <div class="card">
+            <h3>Total de Itens</h3>
+            <p>{{ itens|length }}</p>
+        </div>
+
+        <div class="card">
+            <h3>Itens Críticos</h3>
+            <p>3</p>
+        </div>
+
+        <div class="card">
+            <h3>Reposições Pendentes</h3>
+            <p>2</p>
+        </div>
+
+    </div>
+
+    <div class="formulario">
+
+        <h2>Consulta de Estoque</h2>
+
+        <input type="text" placeholder="Pesquisar Item">
+
+        <button>Buscar</button>
+
+    </div>
+
+    <div class="formulario">
+
+    <h2>Itens em Estoque</h2>
+
+    <table>
+
+        <tr>
+            <th>ID</th>
+            <th>Nome</th>
+            <th>Categoria</th>
+            <th>Peso Unitário</th>
+            <th>Peso Atual</th>
+            <th>Estoque Atual</th>
+            <th>Estoque Mínimo</th>
+            <th>Localização</th>
+            <th>Ações</th>
+        </tr>
+
+        {% for item in itens %}
+
+        <tr>
+            <td>{{ item.id_item }}</td>
+            <td>{{ item.nome }}</td>
+            <td>{{ item.categoria }}</td>
+            <td>{{ item.peso_unitario }} g</td>
+            <td>{{ item.peso_atual }} g</td>
+            <td>{{ item.estoque_atual }}</td>
+            <td>{{ item.estoque_minimo }}</td>
+            <td>{{ item.localizacao }}</td>
+            <td>
+               <a href="/excluir_item/{{ item.id_item }}"></a> Excluir  </a>
+</td>
+        </tr>
+
+        {% endfor %}
+
+    </table>
+
+</div>
+
+</div>
+
+</body>
+
+</html>

@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Pick-to-Light - TSEA</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+<div class="navbar">
+    <h1>TRACE FACTORY</h1>
+
+    <div class="menu">
+        <a href="/dashboard">Dashboard</a>
+        <a href="/estoque">Estoque</a>
+        <a href="/movimentacoes">Movimentações</a>
+        <a href="/relatorios">Relatórios</a>
+        <a href="/usuarios">Operadores</a>
+        <a href="/picktolight">Pick-to-Light</a>
+        <a href="/monitoramento">Monitoramento</a>
+    </div>
+</div>
+
+<div class="main">
+
+    <div class="topo">
+        <div>
+            <h1>Pick-to-Light</h1>
+            <p>Controle Inteligente de Localização</p>
+        </div>
+    </div>
+
+    <div class="formulario">
+
+        <h2>Itens e Localizações</h2>
+
+        <table>
+
+            <tr>
+                <th>Item</th>
+                <th>Localização</th>
+                <th>Status LED</th>
+            </tr>
+
+            {% for item in itens %}
+
+            <tr>
+                <td>{{ item.nome }}</td>
+                <td>{{ item.localizacao }}</td>
+                <td>Pronto para ativação</td>
+            </tr>
+
+            {% endfor %}
+
+        </table>
+
+    </div>
+
+</div>
+
+</body>
+</html>

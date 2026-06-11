@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Usuários - TSEA</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+<div class="navbar">
+    <h1>TRACE FACTORY</h1>
+
+    <div class="menu">
+        <a href="/dashboard">Dashboard</a>
+        <a href="/estoque">Estoque</a>
+        <a href="/movimentacoes">Movimentações</a>
+        <a href="/relatorios">Relatórios</a>
+        <a href="/usuarios">Operadores</a>
+        <a href="/picktolight">Pick-to-Light</a>
+        <a href="/monitoramento">Monitoramento</a>
+    </div>
+</div>
+
+<div class="main">
+
+    <div class="topo">
+        <div>
+            <h1>Usuários</h1>
+            <p>Gerenciamento de Acessos</p>
+        </div>
+    </div>
+
+    <div class="cards">
+        <div class="card">
+            <h3>Usuários</h3>
+            <p>{{ usuarios|length }}</p>
+        </div>
+
+        <div class="card">
+            <h3>Perfis</h3>
+            <p>{{ perfis|length }}</p>
+        </div>
+
+        <div class="card">
+            <h3>Setores</h3>
+            <p>{{ setores|length }}</p>
+        </div>
+    </div>
+
+    <div class="formulario">
+        <h2>Cadastrar Usuário</h2>
+
+        <form action="/cadastrar_usuario" method="POST">
+
+            <input type="text" name="nome" placeholder="Nome" required>
+
+            <input type="text" name="matricula" placeholder="Matrícula" required>
+
+            <input type="text" name="cpf" placeholder="CPF" required>
+
+            <select name="id_perfil" required>
+                <option value="">Selecione um perfil</option>
+                <option value="1">Administrador</option>
+                <option value="2">Operador</option>
+                <option value="3">Repositor</option>
+            </select>
+
+            <select name="id_setor" required>
+                <option value="">Selecione um setor</option>
+                <option value="1">Produção</option>
+                <option value="2">Almoxarifado</option>
+                <option value="3">Qualidade</option>
+                <option value="4">Manutenção</option>
+            </select>
+
+            <button type="submit">
+                Cadastrar
+            </button>
+
+        </form>
+    </div>
+
+    <div class="formulario">
+        <h2>Usuários Cadastrados</h2>
+
+        <table>
+            <tr>
+                <th>ID</th>
+                <th>Nome</th>
+                <th>Matrícula</th>
+                <th>CPF</th>
+                <th>Perfil</th>
+                <th>Setor</th>
+            </tr>
+
+            {% for usuario in usuarios %}
+
+            <tr>
+                <td>{{ usuario.id_usuario }}</td>
+                <td>{{ usuario.nome }}</td>
+                <td>{{ usuario.matricula }}</td>
+                <td>{{ usuario.cpf }}</td>
+                <td>{{ usuario.id_perfil }}</td>
+                <td>{{ usuario.id_setor }}</td>
+            </tr>
+
+            {% endfor %}
+        </table>
+
+        {% if usuarios|length == 0 %}
+        <p style="margin-top:15px;">
+            Nenhum usuário cadastrado.
+        </p>
+        {% endif %}
+    </div>
+
+</div>
+
+</body>
+</html>
