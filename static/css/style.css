@@ -458,3 +458,20 @@ a:hover{
     font-size:14px;
     text-align:center;
 }
+
+.botao-sair {
+    position: absolute;
+    right: 30px;
+    top: 22px;
+    background: #0d6efd;
+    color: white;
+    padding: 8px 18px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.botao-sair:hover {
+    background: #0a2342;
+}

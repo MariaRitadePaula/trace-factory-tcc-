@@ -11,31 +11,31 @@
 
 <body>
 
-<div class="navbar">
+<div class="header">
+    <h1>TRACE <span>FACTORY</span></h1>
 
-    <h1>TRACE FACTORY</h1>
-
-    <div class="menu">
-        <a href="/dashboard">Dashboard</a>
-        <a href="/estoque">Estoque</a>
-        <a href="/movimentacoes">Movimentações</a>
-        <a href="/relatorios">Relatórios</a>
-        <a href="/usuarios">Operadores</a>
-        <a href="/picktolight">Pick-to-Light</a>
-        <a href="/monitoramento">Monitoramento</a>
-    </div>
-
+    <a href="/" class="botao-sair">
+        Sair
+    </a>
 </div>
 
-<div class="main">
+<div class="menu">
+    <a href="/dashboard">Dashboard</a>
+    <a href="/estoque">Estoque</a>
+    <a href="/movimentacoes">Movimentações</a>
+    <a href="/relatorios">Relatórios</a>
+    <a href="/usuarios">Operadores</a>
+    <a href="/picktolight">Pick-to-Light</a>
+    <a href="/monitoramento">Monitoramento</a>
+</div>
+
+<div class="container">
 
     <div class="topo">
         <div>
             <h1>Trace Factory</h1>
             <p>Painel inteligente de rastreabilidade industrial</p>
         </div>
-
-        <button onclick="window.location.href='/'">Sair</button>
     </div>
 
     <div class="formulario">
@@ -76,17 +76,25 @@
         </div>
 
         <div class="formulario">
-            <h2>Alertas Inteligentes</h2>
+            <h2>Análise Inteligente</h2>
 
-            {% if itens_criticos|length > 0 %}
-                {% for item in itens_criticos %}
-                    <p>{{ item.nome }} abaixo do mínimo — posição {{ item.localizacao }}</p>
-                {% endfor %}
-            {% else %}
-                <p>Nenhum alerta crítico no momento.</p>
-            {% endif %}
+            {% for mensagem in mensagens_ia %}
+                <p>• {{ mensagem }}</p>
+            {% endfor %}
         </div>
 
+    </div>
+
+    <div class="formulario">
+        <h2>Alertas Inteligentes</h2>
+
+        {% if itens_criticos|length > 0 %}
+            {% for item in itens_criticos %}
+                <p>{{ item.nome }} abaixo do mínimo — posição {{ item.localizacao }}</p>
+            {% endfor %}
+        {% else %}
+            <p>Nenhum alerta crítico no momento.</p>
+        {% endif %}
     </div>
 
     <div class="formulario">

@@ -346,6 +346,36 @@ def monitoramento():
         leituras=leituras
     )
 
+@app.route("/api/peso", methods=["POST"])
+def receber_peso():
+
+    dados = request.get_json()
+
+    if not dados:
+        return {"erro": "Nenhum dado recebido"}, 400
+
+    id_item = dados.get("id_item")
+    peso_inicial = dados.get("peso_inicial")
+    peso_atual = dados.get("peso_atual")
+    diferenca = dados.get("diferenca")
+
+    cursor.execute(
+        """
+        INSERT INTO leituras_peso
+        (id_item, peso_inicial, peso_atual, diferenca)
+        VALUES (%s, %s, %s, %s)
+        """,
+        (
+            id_item,
+            peso_inicial,
+            peso_atual,
+            diferenca
+        )
+    )
+
+    conexao.commit()
+
+    return {"status": "ok", "mensagem": "Leitura salva com sucesso"}
 
 if __name__ == "__main__":
-    app.run(debug=True)
+    app.run(host="0.0.0.0", port=5000, debug=True)
